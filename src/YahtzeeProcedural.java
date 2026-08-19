@@ -7,7 +7,7 @@ public class YahtzeeProcedural {
         Scanner scanner = new Scanner(System.in);
         int[] des = new int[5];
 
-        // 1er lancer : tirage initial des 5 dés
+        // 1er lancer
         for (int i = 0; i < des.length; i++) {
             des[i] = random.nextInt(6) + 1;
         }
@@ -15,9 +15,9 @@ public class YahtzeeProcedural {
         int lancers = 1;
         boolean continuer = true;
 
-        // Boucle de relances (3 lancers max)
+        // Phase de relances (max 3 lancers)
         while (lancers < 3 && continuer) {
-            System.out.println("\n Lancer " + lancers + " / 3");
+            System.out.println("\n--- Lancer " + lancers + " / 3 ---");
             for (int i = 0; i < des.length; i++) {
                 System.out.println("Dé " + (i + 1) + " : " + des[i]);
             }
@@ -36,16 +36,30 @@ public class YahtzeeProcedural {
                             des[pos - 1] = random.nextInt(6) + 1;
                         }
                     } catch (NumberFormatException e) {
-                        // Saisie non numérique ignorée
+                        // Ignoré
                     }
                 }
                 lancers++;
             }
         }
 
+        // Affichage final du tirage
         System.out.println("\n--- Tirage final ---");
         for (int i = 0; i < des.length; i++) {
             System.out.println("Dé " + (i + 1) + " : " + des[i]);
         }
+
+        // --- CALCUL DU SCORE (JALON 3) ---
+        System.out.print("\nChoisissez un chiffre à comptabiliser (1 à 6) : ");
+        int chiffreChoisi = scanner.nextInt();
+
+        int score = 0;
+        for (int de : des) {
+            if (de == chiffreChoisi) {
+                score += de;
+            }
+        }
+
+        System.out.println("Score pour la catégorie des " + chiffreChoisi + " : " + score + " points");
     }
 }
